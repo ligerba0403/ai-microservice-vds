@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  ai-app:
+    image: ai-microservice-backend
+    build: .
+    container_name: ai-microservice-app
+    restart: always
+    ports:
+      - "5007:5007"
+    env_file:
+      - .env
+    # --- YENİ SATIRLAR ---
+    networks:
+      - dahibaykus-net
+
+# --- YENİ BÖLÜM ---
+networks:
+  dahibaykus-net:
+    external: true
